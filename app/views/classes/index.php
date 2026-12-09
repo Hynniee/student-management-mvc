@@ -11,7 +11,7 @@
         <div class="alert alert-warning"><?= htmlspecialchars($_SESSION['class_error']); unset($_SESSION['class_error']); ?></div>
     <?php endif; ?>
     <div class="table-responsive">
-        <table class="table table-striped table-hover border align-middle">
+        <table class="table table-striped table-hover border align-middle management-table">
             <thead class="table-dark"><tr><th>Mã lớp</th><th>Tên lớp</th><th>Chuyên ngành</th><th class="text-center text-nowrap">Thao tác</th></tr></thead>
             <tbody>
             <?php if (!$classes): ?><tr><td colspan="4" class="text-center text-muted">Chưa có lớp học.</td></tr>
@@ -21,13 +21,17 @@
                     <td><?= htmlspecialchars($class['class_name']) ?></td>
                     <td><?= htmlspecialchars($class['major_name']) ?></td>
                     <td class="text-center text-nowrap">
-                        <a class="btn btn-info btn-sm" href="index.php?action=students&class_code=<?= urlencode($class['class_code']) ?>">Sinh viên</a>
+                        <div class="table-actions">
+                        <a class="btn btn-info btn-sm table-action-wide" href="index.php?action=students&class_code=<?= urlencode($class['class_code']) ?>">Sinh viên</a>
                         <?php if ($_SESSION['user']['role'] === 'admin'): ?>
                             <a class="btn btn-warning btn-sm" href="index.php?action=class-edit&id=<?= urlencode($class['class_code']) ?>">Sửa</a>
-                            <form class="d-inline" method="post" action="index.php?action=class-delete&id=<?= urlencode($class['class_code']) ?>" onsubmit="return confirm('Xóa lớp này? Chỉ lớp chưa có sinh viên mới được xóa.');">
-                                <button class="btn btn-danger btn-sm" type="submit">Xóa</button>
-                            </form>
+                            <?php if ((int) $class['student_count'] === 0): ?>
+                                <form class="d-inline table-action-form" method="post" action="index.php?action=class-delete&id=<?= urlencode($class['class_code']) ?>" onsubmit="return confirm('Xóa lớp này?');">
+                                    <button class="btn btn-danger btn-sm" type="submit">Xóa</button>
+                                </form>
+                            <?php endif; ?>
                         <?php endif; ?>
+                        </div>
                     </td>
                 </tr>
             <?php endforeach; endif; ?>

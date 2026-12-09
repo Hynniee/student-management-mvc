@@ -15,7 +15,7 @@
         <?php endif; ?>
     </div>
     <div class="table-responsive">
-        <table class="table table-striped table-hover border align-middle student-list-table">
+        <table class="table table-striped table-hover border align-middle management-table student-list-table">
             <colgroup>
                 <col style="width: 10%">
                 <col style="width: 16%">
@@ -48,11 +48,13 @@
                             <td><span class="badge bg-info text-dark text-wrap"><?= htmlspecialchars($st->class_name) ?></span></td>
                             <td><?= htmlspecialchars($st->major_name) ?></td>
                             <td class="text-center text-nowrap">
+                                <div class="table-actions">
                                 <a href="index.php?action=student-detail&id=<?= $st->student_id ?>" class="btn btn-info btn-sm">Xem</a>
                                 <?php if ($_SESSION['user']['role'] === 'admin'): ?>
                                     <a href="index.php?action=student-edit&id=<?= $st->student_id ?>" class="btn btn-warning btn-sm">Sửa</a>
                                     <a href="index.php?action=student-delete&id=<?= $st->student_id ?>" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc muốn xóa sinh viên này?')">Xóa</a>
                                 <?php endif; ?>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>

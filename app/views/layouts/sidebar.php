@@ -16,16 +16,18 @@ $majorActive = $currentAction === 'majors' || strpos($currentAction, 'major-') =
 
     <?php if ($studentActive && !empty($classes)): ?>
         <div class="card shadow-sm mt-3">
-            <div class="card-header bg-secondary text-white fw-bold">LỌC THEO LỚP</div>
-            <nav class="list-group list-group-flush" aria-label="Lọc sinh viên theo lớp">
-                <?php foreach ($classes as $class): ?>
-                    <a href="index.php?action=students&amp;class_code=<?= urlencode($class['class_code']) ?>"
-                       class="list-group-item list-group-item-action d-flex justify-content-between align-items-center <?= (($_GET['class_code'] ?? '') === $class['class_code']) ? 'fw-bold text-primary bg-light' : '' ?>">
-                        <span><?= htmlspecialchars($class['class_name']) ?></span>
-                        <span class="badge bg-secondary rounded-pill"><?= htmlspecialchars($class['class_code']) ?></span>
-                    </a>
-                <?php endforeach; ?>
-            </nav>
+            <div class="card-body p-2">
+                <form method="get" action="index.php">
+                    <input type="hidden" name="action" value="students">
+                    <label for="sidebar-class-filter" class="form-label small fw-bold mb-1">LỌC THEO LỚP</label>
+                    <select id="sidebar-class-filter" name="class_code" class="form-select form-select-sm" aria-label="Chọn lớp để lọc sinh viên" onchange="this.form.submit()">
+                        <option value="">Tất cả lớp</option>
+                        <?php foreach ($classes as $class): ?>
+                            <option value="<?= htmlspecialchars($class['class_code']) ?>" <?= (($_GET['class_code'] ?? '') === $class['class_code']) ? 'selected' : '' ?>><?= htmlspecialchars($class['class_code'] . ' · ' . $class['class_name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </form>
+            </div>
         </div>
     <?php endif; ?>
 </aside>

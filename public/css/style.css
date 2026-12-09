@@ -1,15 +1,47 @@
 body {
     background-color: #f8f9fa;
     padding-bottom: 70px;
+    font-size: 0.95rem;
+}
+h4 {
+    font-size: clamp(1.15rem, 1.35vw, 1.4rem);
+    font-weight: 700;
+}
+.card-header {
+    font-size: 0.875rem;
+}
+.list-group-item {
+    font-size: 0.875rem;
 }
 .table th {
     vertical-align: middle;
+    font-size: 0.875rem;
 }
-.student-list-table {
+.table td {
+    font-size: 0.875rem;
+}
+.management-table {
     width: 100%;
     table-layout: fixed;
 }
+.table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    flex-wrap: nowrap;
+}
+.table-actions .btn {
+    min-width: 2.65rem;
+    padding-inline: 0.35rem;
+}
+.table-actions .table-action-wide {
+    min-width: 3.75rem;
+}
+.table-action-form {
+    margin: 0;
+}
 .sidebar-heading {
     white-space: nowrap;
-    font-size: clamp(0.55rem, 0.9vw, 0.8rem);
+    font-size: clamp(0.65rem, 1vw, 0.85rem);
 }

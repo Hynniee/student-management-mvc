@@ -11,7 +11,8 @@ class ClassModel {
     }
     public function all() {
         $pdo = $this->db->getConnection();
-        $sql = "SELECT c.*, m.major_name 
+        $sql = "SELECT c.*, m.major_name,
+                       (SELECT COUNT(*) FROM students s WHERE s.class_code = c.class_code) AS student_count
                 FROM classes c 
                 JOIN majors m ON c.major_code = m.major_code 
                 ORDER BY c.class_code ASC";
