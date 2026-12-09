@@ -1,5 +1,6 @@
 <?php
 // public/index.php
+header('Content-Type: text/html; charset=UTF-8');
 // 1. Khởi tạo Session hệ thống
 session_start();
 // 2. Nạp Lớp Router

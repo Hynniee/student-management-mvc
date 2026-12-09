@@ -2,6 +2,7 @@
 -- Chi chay lan dau tren CSDL trong hoac CSDL chua ton tai.
 CREATE DATABASE IF NOT EXISTS `student_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `student_db`;
+SET NAMES utf8mb4;
 
 CREATE TABLE IF NOT EXISTS `users` (
   `username` VARCHAR(50) NOT NULL PRIMARY KEY,
