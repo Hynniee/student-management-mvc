@@ -12,7 +12,7 @@
     <?php endif; ?>
     <div class="table-responsive">
         <table class="table table-striped table-hover border align-middle">
-            <thead class="table-dark"><tr><th>Mã chuyên ngành</th><th>Tên chuyên ngành</th><th>Số lớp</th><th class="text-center">Thao tác</th></tr></thead>
+            <thead class="table-dark"><tr><th>Mã chuyên ngành</th><th>Tên chuyên ngành</th><th>Số lớp</th><th class="text-center text-nowrap">Thao tác</th></tr></thead>
             <tbody>
             <?php if (!$majors): ?><tr><td colspan="4" class="text-center text-muted">Chưa có chuyên ngành.</td></tr>
             <?php else: foreach ($majors as $major): ?>
@@ -20,7 +20,7 @@
                     <td><strong><?= htmlspecialchars($major['major_code']) ?></strong></td>
                     <td><?= htmlspecialchars($major['major_name']) ?></td>
                     <td><?= (int) $major['class_count'] ?></td>
-                    <td class="text-center">
+                    <td class="text-center text-nowrap">
                         <?php if ($_SESSION['user']['role'] === 'admin'): ?>
                             <a class="btn btn-warning btn-sm" href="index.php?action=major-edit&amp;id=<?= urlencode($major['major_code']) ?>">Sửa</a>
                             <form class="d-inline" method="post" action="index.php?action=major-delete&amp;id=<?= urlencode($major['major_code']) ?>" onsubmit="return confirm('Xóa chuyên ngành này? Chỉ chuyên ngành chưa có lớp mới được xóa.');">

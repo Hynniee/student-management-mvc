@@ -12,7 +12,7 @@
     <?php endif; ?>
     <div class="table-responsive">
         <table class="table table-striped table-hover border align-middle">
-            <thead class="table-dark"><tr><th>Mã lớp</th><th>Tên lớp</th><th>Chuyên ngành</th><th class="text-center">Thao tác</th></tr></thead>
+            <thead class="table-dark"><tr><th>Mã lớp</th><th>Tên lớp</th><th>Chuyên ngành</th><th class="text-center text-nowrap">Thao tác</th></tr></thead>
             <tbody>
             <?php if (!$classes): ?><tr><td colspan="4" class="text-center text-muted">Chưa có lớp học.</td></tr>
             <?php else: foreach ($classes as $class): ?>
@@ -20,7 +20,7 @@
                     <td><strong><?= htmlspecialchars($class['class_code']) ?></strong></td>
                     <td><?= htmlspecialchars($class['class_name']) ?></td>
                     <td><?= htmlspecialchars($class['major_name']) ?></td>
-                    <td class="text-center">
+                    <td class="text-center text-nowrap">
                         <a class="btn btn-info btn-sm" href="index.php?action=students&class_code=<?= urlencode($class['class_code']) ?>">Sinh viên</a>
                         <?php if ($_SESSION['user']['role'] === 'admin'): ?>
                             <a class="btn btn-warning btn-sm" href="index.php?action=class-edit&id=<?= urlencode($class['class_code']) ?>">Sửa</a>

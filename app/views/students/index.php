@@ -23,7 +23,7 @@
                     <th>Email</th>
                     <th>Lớp</th>
                     <th>Ngành</th>
-                    <th class="text-center">Thao tác</th>
+                    <th class="text-center text-nowrap">Thao tác</th>
                 </tr>
             </thead>
             <tbody>
@@ -39,7 +39,7 @@
                             <td><?= htmlspecialchars($st->email) ?></td>
                             <td><span class="badge bg-info text-dark"><?= htmlspecialchars($st->class_name) ?></span></td>
                             <td><?= htmlspecialchars($st->major_name) ?></td>
-                            <td class="text-center">
+                            <td class="text-center text-nowrap">
                                 <a href="index.php?action=student-detail&id=<?= $st->student_id ?>" class="btn btn-info btn-sm">Xem</a>
                                 <?php if ($_SESSION['user']['role'] === 'admin'): ?>
                                     <a href="index.php?action=student-edit&id=<?= $st->student_id ?>" class="btn btn-warning btn-sm">Sửa</a>
