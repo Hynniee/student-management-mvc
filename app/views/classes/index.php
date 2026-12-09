@@ -11,7 +11,7 @@
         <div class="alert alert-warning"><?= htmlspecialchars($_SESSION['class_error']); unset($_SESSION['class_error']); ?></div>
     <?php endif; ?>
     <div class="table-responsive">
-        <table class="table table-striped table-hover border align-middle">
+        <table class="table table-striped table-hover border align-middle text-nowrap">
             <thead class="table-dark"><tr><th>Mã lớp</th><th>Tên lớp</th><th>Chuyên ngành</th><th class="text-center text-nowrap">Thao tác</th></tr></thead>
             <tbody>
             <?php if (!$classes): ?><tr><td colspan="4" class="text-center text-muted">Chưa có lớp học.</td></tr>

@@ -15,7 +15,7 @@
         <?php endif; ?>
     </div>
     <div class="table-responsive">
-        <table class="table table-striped table-hover border align-middle">
+        <table class="table table-striped table-hover border align-middle text-nowrap">
             <thead class="table-dark">
                 <tr>
                     <th>MSSV</th>
