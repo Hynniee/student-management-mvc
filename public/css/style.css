@@ -9,3 +9,7 @@ body {
     width: 100%;
     table-layout: fixed;
 }
+.sidebar-heading {
+    white-space: nowrap;
+    font-size: clamp(0.55rem, 0.9vw, 0.8rem);
+}
