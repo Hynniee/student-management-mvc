@@ -1,269 +1,106 @@
-# Student Management MVC — Quản lý sinh viên và lớp học
+# Student Management MVC
 
-Dự án minh họa mô hình **MVC thuần PHP** cho ứng dụng quản lý sinh viên, sử dụng **PHP, MySQL/MariaDB, XAMPP và Visual Studio Code**.
-
-Ứng dụng mẫu PHP thuần theo mô hình MVC, dùng PDO và MySQL/MariaDB. Bản fork này có đăng nhập, phân quyền và CRUD sinh viên; phần bổ sung quản lý lớp học cho phép admin thêm, sửa và xóa lớp (chỉ xóa được lớp chưa có sinh viên).
+Ứng dụng quản lý sinh viên viết bằng **PHP thuần**, áp dụng mô hình **MVC**, kết nối **MySQL/MariaDB** bằng PDO. Dự án chạy trên XAMPP và phù hợp để tìm hiểu cách request đi qua Router, Controller, Model và View.
 
 ## Chức năng
 
-- Đăng nhập bằng tài khoản có sẵn trong CSDL; mật khẩu demo là `123456`.
-- Người dùng thường xem và lọc danh sách, xem chi tiết sinh viên.
-- Admin thêm, sửa, xóa sinh viên; quản lý lớp và chuyên ngành qua menu điều hướng bên trái.
-- Không cho xóa lớp còn sinh viên hoặc chuyên ngành còn lớp trực thuộc.
-- MVC thuần: `public/index.php` nhận request, `routes/Router.php` điều hướng, Controller xử lý luồng, Model thao tác PDO, View hiển thị.
+- Đăng nhập và phân quyền `admin` / `user`.
+- Xem danh sách, lọc sinh viên theo lớp và xem chi tiết.
+- Admin thêm, sửa, xóa sinh viên.
+- Quản lý lớp học: xem, thêm, sửa; chỉ hiện nút xóa khi lớp chưa có sinh viên.
+- Quản lý chuyên ngành: xem, thêm, sửa; chỉ hiện nút xóa khi chuyên ngành chưa có lớp.
+- Menu điều hướng bên trái liên kết đến Sinh viên, Lớp học và Chuyên ngành. Ở mục Sinh viên có dropdown để lọc theo lớp.
+- Giao diện danh sách co theo khung; bảng không làm tràn trang theo chiều ngang ở kích thước màn hình thông thường.
 
-## Chạy trên XAMPP
+## Công nghệ
 
-1. Đặt thư mục dự án trong `xampp/htdocs` và khởi động Apache, MySQL từ XAMPP.
-2. Mở phpMyAdmin, chọn **Import**, nhập file `database/database.sql`. Script tạo CSDL `student_db` và dữ liệu mẫu.
-3. Kiểm tra thông tin kết nối trong `config/DataBase.php` (mặc định `localhost`, user `root`, mật khẩu rỗng).
-4. Truy cập `http://localhost/student-management-mvc/public/`.
-5. Đăng nhập `admin` / `123456` để thử các chức năng quản trị; `user1` / `123456` chỉ có quyền xem.
+- PHP 8+
+- MySQL hoặc MariaDB
+- PDO
+- Apache/XAMPP
+- Bootstrap 5
 
-Để phát triển thêm, hãy thêm route trong `routes/Router.php`, nghiệp vụ ở `app/controllers/`, truy vấn trong `app/models/` và giao diện trong `app/views/`.
+## Cài đặt và chạy
 
-## Cấu trúc MVC chính
+1. Clone hoặc chép thư mục dự án vào `xampp/htdocs`.
+2. Mở XAMPP Control Panel và khởi động **Apache** cùng **MySQL**.
+3. Mở `http://localhost/phpmyadmin/`.
+4. Chọn tab **Import** và nạp **một** trong các file SQL dưới đây:
 
-| Thành phần | Vai trò |
-|---|---|
-| `public/index.php` | Front Controller, khởi tạo session và gọi Router. |
-| `routes/Router.php` | Ánh xạ `action` tới Controller và method. |
-| `app/controllers/` | Kiểm tra quyền, nhận input và điều phối Model/View. |
-| `app/models/` | Truy vấn dữ liệu bằng PDO. |
-| `app/views/` | HTML giao diện, escape dữ liệu khi hiển thị. |
-| `config/DataBase.php` | Kết nối MySQL/MariaDB. |
-| `database/database.sql` | Tạo schema và dữ liệu demo. |
+   - `database/database.sql` — tạo schema và dữ liệu khởi tạo mẫu; dùng cho cài mới thông thường.
+   - `database/student_db_export.sql` — snapshot đầy đủ được xuất từ CSDL hiện tại của dự án, gồm dữ liệu sinh viên, lớp và chuyên ngành đã bổ sung. File này tạo `student_db` và thay thế các bảng cùng tên; chỉ dùng khi muốn khôi phục snapshot này.
 
-## Quản lý lớp
+   Không import cả hai file liên tiếp. Snapshot đầy đủ có thể xóa/thay dữ liệu đang có trong các bảng.
 
-Menu bên trái liên kết đến **Quản lý sinh viên**, **Quản lý lớp học** và **Quản lý chuyên ngành**. Admin có thể tạo/sửa/xóa lớp và chuyên ngành. Lớp còn sinh viên và chuyên ngành còn lớp trực thuộc không thể xóa để tránh xóa dây chuyền dữ liệu.
+5. Kiểm tra cấu hình kết nối trong `config/DataBase.php`. Mặc định: host `localhost`, database `student_db`, user `root`, mật khẩu rỗng.
+6. Mở ứng dụng tại `http://localhost/student-management-mvc/public/`.
 
-## Ghi chú
+Nếu thư mục được đặt tên hoặc nằm ở đường dẫn khác trong `htdocs`, thay phần đường dẫn tương ứng trong URL.
 
-Đây là dự án học tập. Cấu hình demo dùng tài khoản MySQL `root` không mật khẩu; hãy đổi cấu hình phù hợp nếu môi trường của bạn khác. Tài khoản demo và dữ liệu trong CSDL là giả lập.
+## Tài khoản mẫu
 
----
+| Vai trò | Tên đăng nhập | Mật khẩu |
+|---|---|---|
+| Quản trị viên | `admin` | `123456` |
+| Người dùng | `user1` | `123456` |
 
-## Tài liệu khởi tạo bộ khung (tham khảo)
+Tài khoản và dữ liệu trong database là dữ liệu demo phục vụ học tập.
 
-## 1. Chuẩn bị
+## Phân quyền
 
-- Máy tính Windows 10/11.
-- XAMPP đã được cài đặt (ví dụ tại `C:\xampp`).
-- Visual Studio Code (VS Code).
-- Terminal **PowerShell** (có sẵn trên Windows).
+| Chức năng | `admin` | `user` |
+|---|---:|---:|
+| Xem/lọc danh sách và xem chi tiết sinh viên | Có | Có |
+| Thêm, sửa, xóa sinh viên | Có | Không |
+| Xem lớp và chuyên ngành | Có | Có |
+| Thêm, sửa, xóa lớp và chuyên ngành | Có | Không |
 
-## 2. Tạo thư mục gốc
+Ứng dụng không cho xóa lớp đang có sinh viên hoặc chuyên ngành đang có lớp trực thuộc để tránh xóa dây chuyền dữ liệu.
 
-Mở File Explorer, truy cập:
-
-```text
-C:\xampp\htdocs
-```
-
-Tạo thư mục `student-management-mvc` bên trong. Đường dẫn cuối cùng là:
-
-```text
-C:\xampp\htdocs\student-management-mvc
-```
-
-> Nếu XAMPP được cài ở vị trí khác, hãy thay `C:\xampp` bằng đường dẫn thực tế.
-
-## 3. Mở dự án bằng VS Code
-
-1. Mở **Visual Studio Code**.
-2. Chọn **File → Open Folder...**.
-3. Chọn thư mục `C:\xampp\htdocs\student-management-mvc`.
-4. Chọn **Select Folder**. Nếu VS Code hỏi có tin cậy thư mục không, chỉ chấp nhận nếu đây là thư mục do bạn tạo hoặc nguồn đáng tin cậy.
-
-## 4. Mở Terminal và kiểm tra đường dẫn
-
-Trong VS Code, chọn **Terminal → New Terminal**.
-
-Kiểm tra Terminal đang dùng **PowerShell** (thường có tiền tố `PS`). Nếu không phải, chọn mũi tên cạnh dấu `+` trong bảng Terminal và chọn **PowerShell**.
-
-Nếu Terminal chưa ở thư mục gốc, chạy:
-
-```powershell
-cd C:\xampp\htdocs\student-management-mvc
-```
-
-Để xem đường dẫn hiện tại, chạy:
-
-```powershell
-Get-Location
-```
-
-Kết quả cần trỏ đến thư mục `student-management-mvc`.
-
-## 5. Tạo file script `create-structure.ps1`
-
-Trong khung **Explorer** của VS Code, nhấp **New File** tại thư mục gốc và đặt tên:
-
-```text
-create-structure.ps1
-```
-
-Sao chép đoạn mã dưới đây vào file, sau đó nhấn **Ctrl + S** để lưu:
-
-```powershell
-# Script tao bo khung MVC thuan PHP.
-# Chay tai thu muc goc cua du an.
-
-$folders = @(
-    "config",
-    "routes",
-    "app/models",
-    "app/controllers",
-    "app/views/layouts",
-    "app/views/auth",
-    "app/views/students",
-    "public/css",
-    "public/js"
-)
-
-$files = @(
-    "config/DataBase.php",
-    "routes/Router.php",
-    "app/models/UserModel.php",
-    "app/models/MajorModel.php",
-    "app/models/ClassModel.php",
-    "app/models/StudentModel.php",
-    "app/controllers/AuthController.php",
-    "app/controllers/StudentController.php",
-    "app/views/layouts/header.php",
-    "app/views/layouts/footer.php",
-    "app/views/layouts/sidebar.php",
-    "app/views/auth/login.php",
-    "app/views/students/index.php",
-    "app/views/students/detail.php",
-    "app/views/students/create.php",
-    "app/views/students/edit.php",
-    "public/css/style.css",
-    "public/index.php",
-    "README.md"
-)
-
-# Xac dinh thu muc goc dua tren vi tri cua file script.
-# Nho do script van dung khi Terminal dang o thu muc khac.
-$root = $PSScriptRoot
-
-foreach ($folder in $folders) {
-    $path = Join-Path $root $folder
-    New-Item -ItemType Directory -Path $path -Force | Out-Null
-}
-
-foreach ($file in $files) {
-    $path = Join-Path $root $file
-    if (-not (Test-Path -LiteralPath $path)) {
-        New-Item -ItemType File -Path $path | Out-Null
-    }
-}
-
-Write-Host "Da tao xong cau truc MVC!"
-```
-
-**Giải thích:** `$folders` chứa danh sách thư mục cần tạo; `$files` chứa danh sách file cần tạo. Script **không ghi đè các file đã tồn tại**. Biến `$PSScriptRoot` giúp xác định đúng thư mục chứa file script.
-
-## 6. Thực thi script
-
-Tại Terminal PowerShell đang ở thư mục gốc, chạy:
-
-```powershell
-.\create-structure.ps1
-```
-
-Nếu chạy thành công, Terminal hiển thị:
-
-```text
-Da tao xong cau truc MVC!
-```
-
-**Nếu xuất hiện lỗi `running scripts is disabled on this system`:** có thể sử dụng lệnh sau để thực thi file đáng tin cậy mà không thay đổi chính sách thực thi của toàn hệ thống:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\create-structure.ps1
-```
-
-Chỉ thực thi script do chính mình tạo hoặc đã kiểm tra nội dung.
-
-## 7. Kiểm tra kết quả
-
-Trong Terminal, chạy:
-
-```powershell
-tree /F
-```
-
-Cấu trúc dự kiến:
+## Cấu trúc dự án
 
 ```text
 student-management-mvc/
-├── config/
-│   └── DataBase.php
-├── routes/
-│   └── Router.php
 ├── app/
-│   ├── models/
-│   │   ├── UserModel.php
-│   │   ├── MajorModel.php
-│   │   ├── ClassModel.php
-│   │   └── StudentModel.php
-│   ├── controllers/
-│   │   ├── AuthController.php
-│   │   └── StudentController.php
-│   └── views/
-│       ├── layouts/
-│       │   ├── header.php
-│       │   ├── footer.php
-│       │   └── sidebar.php
-│       ├── auth/
-│       │   └── login.php
-│       └── students/
-│           ├── index.php
-│           ├── detail.php
-│           ├── create.php
-│           └── edit.php
+│   ├── controllers/       # Auth, Student, Class, Major
+│   ├── models/            # Truy vấn và thao tác dữ liệu
+│   └── views/             # Giao diện theo từng chức năng
+├── config/
+│   └── DataBase.php       # Kết nối PDO tới MySQL/MariaDB
+├── database/
+│   ├── database.sql       # Schema và dữ liệu khởi tạo
+│   └── student_db_export.sql # Snapshot database hiện tại
 ├── public/
-│   ├── css/
-│   │   └── style.css
-│   ├── js/
-│   └── index.php
-├── create-structure.ps1
-└── README.md
+│   ├── css/               # CSS giao diện
+│   └── index.php          # Front Controller
+└── routes/
+    └── Router.php         # Ánh xạ action tới Controller
 ```
 
-> Cây trên là cách biểu diễn dễ đọc; lệnh `tree /F` trên Windows hiển thị bằng các ký tự đường nhánh hơi khác.
+## Luồng MVC
 
-## 8. Vai trò của các thành phần chính
+1. Trình duyệt gửi request tới `public/index.php`.
+2. `routes/Router.php` đọc tham số `action` và gọi Controller tương ứng.
+3. Controller kiểm tra đăng nhập/quyền, nhận input và điều phối nghiệp vụ.
+4. Model truy vấn MySQL bằng PDO và câu lệnh có tham số.
+5. View nhận dữ liệu từ Controller và tạo HTML.
 
-| Thành phần | Vai trò |
-|---|---|
-| `config/DataBase.php` | Khai báo lớp kết nối cơ sở dữ liệu qua PDO. |
-| `routes/Router.php` | Định tuyến yêu cầu đến Controller phù hợp. |
-| `app/models/` | Các lớp thao tác dữ liệu. |
-| `app/controllers/` | Nhận yêu cầu và điều phối xử lý. |
-| `app/views/` | Các giao diện hiển thị cho người dùng. |
-| `public/index.php` | **Front Controller** — điểm vào của ứng dụng. |
-| `public/css/`, `public/js/` | Tài nguyên giao diện công khai. |
-| `create-structure.ps1` | Script tạo bộ khung thư mục và file. |
+Để thêm một chức năng, tạo hoặc cập nhật Model, Controller và View tương ứng, sau đó đăng ký route trong `routes/Router.php`.
 
-## 9. Lưu ý khi chạy ứng dụng
+## Cơ sở dữ liệu
 
-- Sau khi chạy script, các file PHP vẫn **rỗng**. Ứng dụng chưa thể hoạt động cho đến khi viết mã nguồn.
-- Khi đã hoàn thiện phần định tuyến và xử lý, có thể thử truy cập `http://localhost/student-management-mvc/public/` với Apache của XAMPP đang chạy.
-- Trong triển khai thực tế, nên cấu hình Apache để thư mục `public/` là **DocumentRoot**, không công khai trực tiếp `app/` hoặc `config/`.
-- File Readme.md này hướng dẫn thao tác tạo nhanh dự án rỗng theo MVC thuần (nội dung các file trong thư mục trên sẽ không có sẵn, sinh viên cần tự tạo nội dung bên trong). Tuy nhiên, Repo này đã được tác giả hoàn thiện các file bên trong, sinh viên có thể Fork về để tham khảo và phát triển thêm.  
+Database `student_db` gồm các bảng:
 
-## 10. Câu hỏi tự kiểm tra
+- `users`: tài khoản và vai trò.
+- `majors`: chuyên ngành.
+- `classes`: lớp học, liên kết tới chuyên ngành.
+- `students`: sinh viên, liên kết tới lớp.
 
-1. Vì sao phải mở Terminal tại đúng thư mục gốc của dự án?
-2. File `.ps1` dùng để làm gì? Nó có phải file PHP không?
-3. Vai trò của `public/index.php` khác gì với các file trong `app/views/`?
-4. Nếu chạy lại script lần thứ hai, các file PHP đã viết có bị mất nội dung không?
-# Lời tác giả
-Chào các bạn sinh viên,   
-Dự án Quản lý sinh viên "student-management-mvc" chỉ là một dự án nhỏ được phát triển theo mô hình MVC bằng ngôn ngữ PHP và sử dụng CSDL MySQL. Demo này chưa đầy đủ chức năng, chỉ dừng ở mức cơ bản giúp sinh viên hiểu được quy trình MVC khi xây dựng bằng PHP thuần. Các thông tin sinh viên và người dùng trong Database đều là dữ liệu giả lập. Mật khẩu đăng nhập tài khoản khi chạy demo dự án là 123456.  
-**Tuyên bố bản quyền và quyền sử dụng:**   
-- *Mã nguồn do tác giả  ThS. Phạm Thị Trúc Mai biên soạn dùng cho giáo trình Phát triển ứng dụng web mã nguồn mở, bản quyền thuộc về tác giả/nhóm tác giả của cuốn giáo trình này.*  
-- *Sinh viên có quyền Fork Repo về sử dụng và chỉnh sửa thêm. Mọi thay đổi do quá trình chỉnh sửa bổ sung mã nguồn sau này của sinh viên không thuộc trách nhiệm của tác giả gốc.*
+Các bảng dùng `utf8mb4` để lưu tiếng Việt. Entry point cũng trả response với charset UTF-8.
+
+## Ghi chú
+
+- Đây là ứng dụng demo phục vụ học tập, chưa được thiết kế cho môi trường production.
+- Thay tài khoản/mật khẩu MySQL mặc định trong `config/DataBase.php` nếu cấu hình XAMPP của bạn khác.
+- `create-structure.ps1` chỉ dùng để tạo bộ khung thư mục cho dự án mới; không cần chạy với source code đã hoàn chỉnh này.
+- Mã nguồn gốc thuộc tác giả/nhóm tác giả của giáo trình Phát triển ứng dụng web mã nguồn mở. Sinh viên được phép fork và chỉnh sửa theo thông báo trong repository gốc.
