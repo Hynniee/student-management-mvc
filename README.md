@@ -1,8 +1,49 @@
-# Student Management MVC — Hướng dẫn khởi tạo dự án
+# Student Management MVC — Quản lý sinh viên và lớp học
 
 Dự án minh họa mô hình **MVC thuần PHP** cho ứng dụng quản lý sinh viên, sử dụng **PHP, MySQL/MariaDB, XAMPP và Visual Studio Code**.
 
-> Tài liệu này hướng dẫn **tạo bộ khung thư mục và file rỗng**. Chưa bao gồm mã nguồn xử lý nghiệp vụ, cấu hình cơ sở dữ liệu hay chức năng đăng nhập/CRUD.
+Ứng dụng mẫu PHP thuần theo mô hình MVC, dùng PDO và MySQL/MariaDB. Bản fork này có đăng nhập, phân quyền và CRUD sinh viên; phần bổ sung quản lý lớp học cho phép admin thêm, sửa và xóa lớp (chỉ xóa được lớp chưa có sinh viên).
+
+## Chức năng
+
+- Đăng nhập bằng tài khoản có sẵn trong CSDL; mật khẩu demo là `123456`.
+- Người dùng thường xem và lọc danh sách, xem chi tiết sinh viên.
+- Admin thêm, sửa, xóa sinh viên; quản lý lớp và gán lớp vào chuyên ngành.
+- MVC thuần: `public/index.php` nhận request, `routes/Router.php` điều hướng, Controller xử lý luồng, Model thao tác PDO, View hiển thị.
+
+## Chạy trên XAMPP
+
+1. Đặt thư mục dự án trong `xampp/htdocs` và khởi động Apache, MySQL từ XAMPP.
+2. Mở phpMyAdmin, chọn **Import**, nhập file `database/database.sql`. Script tạo CSDL `student_db` và dữ liệu mẫu.
+3. Kiểm tra thông tin kết nối trong `config/DataBase.php` (mặc định `localhost`, user `root`, mật khẩu rỗng).
+4. Truy cập `http://localhost/student-management-mvc/public/`.
+5. Đăng nhập `admin` / `123456` để thử các chức năng quản trị; `user1` / `123456` chỉ có quyền xem.
+
+Để phát triển thêm, hãy thêm route trong `routes/Router.php`, nghiệp vụ ở `app/controllers/`, truy vấn trong `app/models/` và giao diện trong `app/views/`.
+
+## Cấu trúc MVC chính
+
+| Thành phần | Vai trò |
+|---|---|
+| `public/index.php` | Front Controller, khởi tạo session và gọi Router. |
+| `routes/Router.php` | Ánh xạ `action` tới Controller và method. |
+| `app/controllers/` | Kiểm tra quyền, nhận input và điều phối Model/View. |
+| `app/models/` | Truy vấn dữ liệu bằng PDO. |
+| `app/views/` | HTML giao diện, escape dữ liệu khi hiển thị. |
+| `config/DataBase.php` | Kết nối MySQL/MariaDB. |
+| `database/database.sql` | Tạo schema và dữ liệu demo. |
+
+## Quản lý lớp
+
+Đi đến **Quản lý Lớp học** sau khi đăng nhập. Admin có thể tạo lớp mới, cập nhật tên lớp/chuyên ngành và xóa lớp trống. Lớp còn sinh viên không thể xóa để tránh xóa dây chuyền dữ liệu sinh viên.
+
+## Ghi chú
+
+Đây là dự án học tập. Cấu hình demo dùng tài khoản MySQL `root` không mật khẩu; hãy đổi cấu hình phù hợp nếu môi trường của bạn khác. Tài khoản demo và dữ liệu trong CSDL là giả lập.
+
+---
+
+## Tài liệu khởi tạo bộ khung (tham khảo)
 
 ## 1. Chuẩn bị
 

@@ -1,4 +1,7 @@
 <div class="col-md-3">
+    <div class="list-group mb-3">
+        <a href="index.php?action=classes" class="list-group-item list-group-item-action fw-bold">Quản lý Lớp học</a>
+    </div>
     <div class="list-group mb-4">
         <a href="index.php?action=students" class="list-group-item list-group-item-action fw-bold active">
             Tất cả Sinh viên

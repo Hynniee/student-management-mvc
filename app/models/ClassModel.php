@@ -26,4 +26,24 @@ class ClassModel {
         $stmt->execute();
         return $stmt->fetch();
     }
+    public function save($is_update = false) {
+        $pdo = $this->db->getConnection();
+        $sql = $is_update
+            ? "UPDATE classes SET class_name = :name, major_code = :major WHERE class_code = :code"
+            : "INSERT INTO classes (class_code, class_name, major_code) VALUES (:code, :name, :major)";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':code', $this->class_code, PDO::PARAM_STR);
+        $stmt->bindValue(':name', $this->class_name, PDO::PARAM_STR);
+        $stmt->bindValue(':major', $this->major_code, PDO::PARAM_STR);
+        return $stmt->execute();
+    }
+    public function studentCount($class_code) {
+        $stmt = $this->db->getConnection()->prepare("SELECT COUNT(*) FROM students WHERE class_code = :code");
+        $stmt->execute([':code' => $class_code]);
+        return (int) $stmt->fetchColumn();
+    }
+    public function delete($class_code) {
+        $stmt = $this->db->getConnection()->prepare("DELETE FROM classes WHERE class_code = :code");
+        return $stmt->execute([':code' => $class_code]);
+    }
 }
