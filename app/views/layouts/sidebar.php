@@ -8,9 +8,9 @@ $majorActive = $currentAction === 'majors' || strpos($currentAction, 'major-') =
     <div class="card shadow-sm">
         <div class="card-header fw-bold text-nowrap px-2 sidebar-heading">DANH MỤC QUẢN LÝ</div>
         <nav class="list-group list-group-flush" aria-label="Menu quản lý">
-            <a href="index.php?action=students" class="list-group-item list-group-item-action <?= $studentActive ? 'active' : '' ?>">Quản lý sinh viên</a>
-            <a href="index.php?action=classes" class="list-group-item list-group-item-action <?= $classActive ? 'active' : '' ?>">Quản lý lớp học</a>
             <a href="index.php?action=majors" class="list-group-item list-group-item-action <?= $majorActive ? 'active' : '' ?>">Quản lý chuyên ngành</a>
+            <a href="index.php?action=classes" class="list-group-item list-group-item-action <?= $classActive ? 'active' : '' ?>">Quản lý lớp học</a>
+            <a href="index.php?action=students" class="list-group-item list-group-item-action <?= $studentActive ? 'active' : '' ?>">Quản lý sinh viên</a>
         </nav>
     </div>
 
