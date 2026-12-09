@@ -8,7 +8,8 @@ Dự án minh họa mô hình **MVC thuần PHP** cho ứng dụng quản lý si
 
 - Đăng nhập bằng tài khoản có sẵn trong CSDL; mật khẩu demo là `123456`.
 - Người dùng thường xem và lọc danh sách, xem chi tiết sinh viên.
-- Admin thêm, sửa, xóa sinh viên; quản lý lớp và gán lớp vào chuyên ngành.
+- Admin thêm, sửa, xóa sinh viên; quản lý lớp và chuyên ngành qua menu điều hướng bên trái.
+- Không cho xóa lớp còn sinh viên hoặc chuyên ngành còn lớp trực thuộc.
 - MVC thuần: `public/index.php` nhận request, `routes/Router.php` điều hướng, Controller xử lý luồng, Model thao tác PDO, View hiển thị.
 
 ## Chạy trên XAMPP
@@ -35,7 +36,7 @@ Dự án minh họa mô hình **MVC thuần PHP** cho ứng dụng quản lý si
 
 ## Quản lý lớp
 
-Đi đến **Quản lý Lớp học** sau khi đăng nhập. Admin có thể tạo lớp mới, cập nhật tên lớp/chuyên ngành và xóa lớp trống. Lớp còn sinh viên không thể xóa để tránh xóa dây chuyền dữ liệu sinh viên.
+Menu bên trái liên kết đến **Quản lý sinh viên**, **Quản lý lớp học** và **Quản lý chuyên ngành**. Admin có thể tạo/sửa/xóa lớp và chuyên ngành. Lớp còn sinh viên và chuyên ngành còn lớp trực thuộc không thể xóa để tránh xóa dây chuyền dữ liệu.
 
 ## Ghi chú
 

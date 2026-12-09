@@ -1,5 +1,6 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
-<div class="col-md-8 offset-md-2">
+<?php require_once __DIR__ . '/../layouts/sidebar.php'; ?>
+<div class="col-md-9">
     <div class="card shadow">
         <div class="card-header bg-success text-white">
             <h4 class="mb-0">THÊM MỚI SINH VIÊN HỌC THEO LỚP</h4>

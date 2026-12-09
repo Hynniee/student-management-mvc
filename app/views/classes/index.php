@@ -1,5 +1,6 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
-<div class="col-12">
+<?php require_once __DIR__ . '/../layouts/sidebar.php'; ?>
+<div class="col-md-9">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4>QUẢN LÝ LỚP HỌC</h4>
         <?php if ($_SESSION['user']['role'] === 'admin'): ?>
