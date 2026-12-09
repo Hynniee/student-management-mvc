@@ -1,6 +1,6 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
 <?php require_once __DIR__ . '/../layouts/sidebar.php'; ?>
-<div class="col-md-9">
+<div class="col-md-10">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4>
             DANH SÁCH SINH VIÊN 
@@ -15,7 +15,15 @@
         <?php endif; ?>
     </div>
     <div class="table-responsive">
-        <table class="table table-striped table-hover border align-middle text-nowrap">
+        <table class="table table-striped table-hover border align-middle student-list-table">
+            <colgroup>
+                <col style="width: 10%">
+                <col style="width: 16%">
+                <col style="width: 20%">
+                <col style="width: 23%">
+                <col style="width: 15%">
+                <col style="width: 16%">
+            </colgroup>
             <thead class="table-dark">
                 <tr>
                     <th>MSSV</th>
@@ -36,8 +44,8 @@
                         <tr>
                             <td><strong><?= htmlspecialchars($st->student_id) ?></strong></td>
                             <td><?= htmlspecialchars($st->fullname) ?></td>
-                            <td><?= htmlspecialchars($st->email) ?></td>
-                            <td><span class="badge bg-info text-dark"><?= htmlspecialchars($st->class_name) ?></span></td>
+                            <td class="text-break"><?= htmlspecialchars($st->email) ?></td>
+                            <td><span class="badge bg-info text-dark text-wrap"><?= htmlspecialchars($st->class_name) ?></span></td>
                             <td><?= htmlspecialchars($st->major_name) ?></td>
                             <td class="text-center text-nowrap">
                                 <a href="index.php?action=student-detail&id=<?= $st->student_id ?>" class="btn btn-info btn-sm">Xem</a>

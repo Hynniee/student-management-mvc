@@ -1,6 +1,6 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
 <?php require_once __DIR__ . '/../layouts/sidebar.php'; ?>
-<div class="col-md-9">
+<div class="col-md-10">
     <div class="card shadow">
         <div class="card-header <?= $mode === 'create' ? 'bg-success text-white' : 'bg-warning' ?>">
             <h4 class="mb-0"><?= $mode === 'create' ? 'THÊM LỚP HỌC' : 'CẬP NHẬT LỚP HỌC' ?></h4>

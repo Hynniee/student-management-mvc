@@ -4,7 +4,7 @@ $studentActive = $currentAction === 'students' || strpos($currentAction, 'studen
 $classActive = $currentAction === 'classes' || strpos($currentAction, 'class-') === 0;
 $majorActive = $currentAction === 'majors' || strpos($currentAction, 'major-') === 0;
 ?>
-<aside class="col-md-3 mb-4">
+<aside class="col-md-2 mb-4">
     <div class="card shadow-sm">
         <div class="card-header fw-bold">DANH MỤC QUẢN LÝ</div>
         <nav class="list-group list-group-flush" aria-label="Menu quản lý">
